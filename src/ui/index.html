@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+  <title>Kobo Words</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="device" id="device" role="status"></div>
+    <div class="top-actions">
+      <button id="choose" class="quiet">Choose file…</button>
+      <button id="history" class="quiet">Export history</button>
+      <button id="export" class="primary">Export…</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" role="alert" hidden></div>
+
+  <main>
+    <section class="list-pane" aria-label="Saved words">
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search words, books, definitions" aria-label="Search">
+        <div id="filters" class="filters" role="group" aria-label="Show"></div>
+      </div>
+      <div id="bulk" class="bulk" hidden></div>
+      <div id="list" class="list"></div>
+    </section>
+    <aside id="editor" class="editor" aria-label="Word details"></aside>
+  </main>
+
+  <dialog id="export-dialog" aria-labelledby="export-title"></dialog>
+  <dialog id="history-dialog" aria-labelledby="history-title"></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "name": "kobo-words",
+  "productName": "Kobo Words",
+  "version": "1.0.0",
+  "description": "Turn the words saved on a Kobo e-reader into flashcards",
+  "author": "Kobo Words",
+  "private": true,
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "test:app": "node --test \"test/app/*.test.js\"",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.1"
+  },
+  "dependencies": {
+    "wordnet-db": "^3.1.14"
+  },
+  "build": {
+    "appId": "app.kobowords.desktop",
+    "productName": "Kobo Words",
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "node_modules/wordnet-db/dict",
+        "to": "wordnet"
+      },
+      {
+        "from": "node_modules/wordnet-db/LICENSE",
+        "to": "wordnet/LICENSE"
+      }
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Kobo-Words-Setup-${version}.${ext}"
+    },
+    "publish": null
+  }
+}
